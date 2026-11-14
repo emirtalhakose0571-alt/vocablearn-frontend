@@ -1,0 +1,59 @@
+export type ExerciseType = "MULTIPLE_CHOICE" | "FILL_BLANK" | "MATCHING" | "TYPING";
+
+export interface ExerciseOptionDto {
+  optionId: string;
+  text: string;
+}
+
+export interface ExerciseItemDto {
+  itemId: string;
+  prompt: string;
+  options: ExerciseOptionDto[];
+}
+
+export interface MatchPairItemDto {
+  id: string;
+  text: string;
+}
+
+/** Discriminated by exerciseType: MULTIPLE_CHOICE/FILL_BLANK/TYPING use `items`, MATCHING uses the match* fields. */
+export interface ExerciseDto {
+  exerciseType: ExerciseType;
+  items: ExerciseItemDto[] | null;
+  matchLeftItems: MatchPairItemDto[] | null;
+  matchRightItems: MatchPairItemDto[] | null;
+}
+
+export interface ExerciseAnswerDto {
+  itemId: string;
+  selectedOptionId: string;
+}
+
+export interface MatchAnswerDto {
+  leftId: string;
+  rightId: string;
+}
+
+export interface TypingAnswerDto {
+  itemId: string;
+  typedText: string;
+}
+
+export interface ExerciseSubmissionDto {
+  answers: ExerciseAnswerDto[];
+  matchAnswers: MatchAnswerDto[];
+  typingAnswers: TypingAnswerDto[];
+}
+
+export interface ExerciseItemResultDto {
+  itemId: string;
+  correct: boolean;
+  correctOptionId: string;
+}
+
+export interface ExerciseResultDto {
+  correctCount: number;
+  totalCount: number;
+  scorePercentage: number;
+  itemResults: ExerciseItemResultDto[];
+}
