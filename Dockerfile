@@ -27,11 +27,17 @@ ENV NODE_ENV=production
 
 RUN addgroup --system nodeapp && adduser --system --ingroup nodeapp nodeapp
 
-COPY --from=deps /app/node_modules ./node_modules
-COPY --from=build /app/.next ./.next
-COPY --from=build /app/public ./public
-COPY --from=build /app/package.json ./package.json
-COPY --from=build /app/next.config.mjs ./next.config.mjs
+COPY --from=deps --chown=nodeapp:nodeapp /app/node_modules ./node_modules
+COPY --from=build --chown=nodeapp:nodeapp /app/.next ./.next
+COPY --from=build --chown=nodeapp:nodeapp /app/public ./public
+COPY --from=build --chown=nodeapp:nodeapp /app/package.json ./package.json
+COPY --from=build --chown=nodeapp:nodeapp /app/next.config.mjs ./next.config.mjs
+
+# next/image'in üretim görsel optimizasyon önbelleği burada oluşturulur --
+# yukarıdaki chown'lar .next'i kapsasa da runtime'da yeni alt klasör
+# (cache/images) üretileceği için üst klasörün yazılabilir olması yeterli;
+# yine de netlik için ayrıca garanti altına alıyoruz.
+RUN mkdir -p .next/cache/images && chown -R nodeapp:nodeapp .next/cache
 
 USER nodeapp
 
