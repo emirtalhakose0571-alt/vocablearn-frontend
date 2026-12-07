@@ -1,20 +1,9 @@
 import type { ReactNode } from "react";
-import { Hind, Inter } from "next/font/google";
 import "./globals.css";
 import Providers from "./providers";
 
-const inter = Inter({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
-  display: "swap",
-  variable: "--font-inter",
-});
-const hind = Hind({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
-  display: "swap",
-  variable: "--font-hind",
-});
+// Fonts come from the system stack defined in globals.css (--font-inter / --font-hind):
+// no build-time download from Google Fonts, so `npm run build` works offline and inside Docker.
 
 export const metadata = {
   title: "VocabLearn | YÖK DİL & YDS Kelime Öğrenme",
@@ -23,8 +12,8 @@ export const metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="tr" className={hind.variable}>
-      <body className={`relative z-0 bg-bodyBg leading-[1.8] ${inter.className}`}>
+    <html lang="tr">
+      <body className="relative z-0 bg-bodyBg font-[family-name:var(--font-inter)] leading-[1.8]">
         <Providers>{children}</Providers>
       </body>
     </html>

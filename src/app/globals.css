@@ -9,6 +9,13 @@
 ****************
 *****************************************************************/
 
+/* System font stacks (replace next/font/google so the build needs no network). */
+:root {
+  --font-inter: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-hind: "Hind", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+}
+
+
 /**************************************************************
 
 	Start Style sheet Indexing
