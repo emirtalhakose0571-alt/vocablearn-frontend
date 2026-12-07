@@ -29,3 +29,16 @@ export interface QuizSetDetailDto {
   description: string | null;
   questions: QuizQuestionDto[];
 }
+
+export interface QuizAnswerResultDto {
+  questionId: number;
+  correct: boolean;
+  correctOption: string;
+  skillKeys: string[];
+}
+
+export interface QuizAnswerSubmissionResultDto {
+  results: QuizAnswerResultDto[];
+  correctCount: number;
+  totalCount: number;
+}

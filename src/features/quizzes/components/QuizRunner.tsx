@@ -8,6 +8,7 @@ import { renderPromptWithHighlights } from "@/features/quizzes/lib/explanationHi
 import type { QuizQuestionDto, QuizSetDetailDto } from "@/features/quizzes/types";
 import OptikSheet from "@/features/quizzes/components/OptikSheet";
 import Modal from "@/core/ui/Modal";
+import { submitQuizAnswers } from "@/features/quizzes/api";
 
 interface Props {
   quizSet: QuizSetDetailDto;
@@ -118,6 +119,9 @@ export default function QuizRunner({ quizSet }: Props) {
   function selectOption(letter: string) {
     if (!current || selected) return;
     setSelectedByQuestion((prev) => ({ ...prev, [current.id]: letter }));
+    // Fire-and-forget: feedback is instant on the client; the server records
+    // the answer for error analysis. A failed report must not block the quiz.
+    submitQuizAnswers(quizSet.id, [{ questionId: current.id, selectedOption: letter }]).catch(() => {});
   }
 
   function revealNextHint() {

@@ -6,6 +6,7 @@ import PageWrapper from "@/core/layout/PageWrapper";
 import { getMyProgress } from "@/features/analysis/api";
 import { ApiError } from "@/core/api/client";
 import { useRequireAuth } from "@/core/auth/useRequireAuth";
+import WeaknessPanel from "@/features/analysis/components/WeaknessPanel";
 
 export default function DashboardPage() {
   const { user, isReady } = useRequireAuth();
@@ -44,6 +45,8 @@ export default function DashboardPage() {
             <StatCard label="Çözülen Soru" value={String(progress.questionsAnswered)} sub={`%${questionAccuracy} doğru`} />
             <StatCard label="Toplam Parça" value={String(progress.passages.length)} />
           </div>
+
+          <WeaknessPanel enabled={isReady} />
 
           <h2 className="mb-4 text-xl font-bold text-headingColor">Parça Bazında İlerleme</h2>
           <div className="space-y-3">
