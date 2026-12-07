@@ -1,9 +1,9 @@
 "use client";
 
-import PageWrapper from "@/components/shared/wrappers/PageWrapper";
-import MultipleChoiceQuizGame from "@/components/shared/MultipleChoiceQuizGame";
-import { generateModalCategoryQuiz, submitModalCategoryQuiz } from "@/lib/api/modalQuizzes";
-import { useRequireAuth } from "@/hooks/useRequireAuth";
+import PageWrapper from "@/core/layout/PageWrapper";
+import MultipleChoiceQuizGame from "@/features/exercise/components/MultipleChoiceQuizGame";
+import { generateModalCategoryQuiz, submitModalCategoryQuiz } from "@/features/modals/quizApi";
+import { useRequireAuth } from "@/core/auth/useRequireAuth";
 
 export default function ModalCategoryQuizPage() {
   const { isReady } = useRequireAuth();

@@ -2,9 +2,9 @@
 
 import { useQuery } from "@tanstack/react-query";
 import Link from "next/link";
-import PageWrapper from "@/components/shared/wrappers/PageWrapper";
-import { listPassages } from "@/lib/api/passages";
-import { useRequireAuth } from "@/hooks/useRequireAuth";
+import PageWrapper from "@/core/layout/PageWrapper";
+import { listPassages } from "@/features/passages/api";
+import { useRequireAuth } from "@/core/auth/useRequireAuth";
 
 export default function PassagesPage() {
   const { isReady } = useRequireAuth();

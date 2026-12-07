@@ -2,10 +2,10 @@
 
 import { useQuery } from "@tanstack/react-query";
 import { useParams } from "next/navigation";
-import PageWrapper from "@/components/shared/wrappers/PageWrapper";
-import QuizRunner from "@/components/quizzes/QuizRunner";
-import { getQuizSet } from "@/lib/api/quizzes";
-import { useRequireAuth } from "@/hooks/useRequireAuth";
+import PageWrapper from "@/core/layout/PageWrapper";
+import QuizRunner from "@/features/quizzes/components/QuizRunner";
+import { getQuizSet } from "@/features/quizzes/api";
+import { useRequireAuth } from "@/core/auth/useRequireAuth";
 
 export default function QuizSetPage() {
   const params = useParams<{ id: string }>();

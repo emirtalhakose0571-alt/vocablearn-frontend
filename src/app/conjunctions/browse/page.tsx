@@ -3,9 +3,9 @@
 import { useQuery } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import PageWrapper from "@/components/shared/wrappers/PageWrapper";
-import { listAllConjunctionEntries } from "@/lib/api/conjunctions";
-import { useRequireAuth } from "@/hooks/useRequireAuth";
+import PageWrapper from "@/core/layout/PageWrapper";
+import { listAllConjunctionEntries } from "@/features/conjunctions/api";
+import { useRequireAuth } from "@/core/auth/useRequireAuth";
 
 const CARD_GRADIENTS = [
   "from-primaryColor to-secondaryColor",

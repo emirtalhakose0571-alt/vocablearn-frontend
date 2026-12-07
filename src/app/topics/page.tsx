@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import PageWrapper from "@/components/shared/wrappers/PageWrapper";
-import TopicTree from "@/components/topics/TopicTree";
-import { useRequireAuth } from "@/hooks/useRequireAuth";
+import PageWrapper from "@/core/layout/PageWrapper";
+import TopicTree from "@/features/topics/components/TopicTree";
+import { useRequireAuth } from "@/core/auth/useRequireAuth";
 
 export default function TopicsPage() {
   const { isReady } = useRequireAuth();

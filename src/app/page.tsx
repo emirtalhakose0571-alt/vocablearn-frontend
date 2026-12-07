@@ -1,5 +1,5 @@
 import Link from "next/link";
-import PageWrapper from "@/components/shared/wrappers/PageWrapper";
+import PageWrapper from "@/core/layout/PageWrapper";
 
 const FEATURES = [
   {

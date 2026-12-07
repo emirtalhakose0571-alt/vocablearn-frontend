@@ -2,7 +2,7 @@
 
 YDS/YÖKDİL odaklı İngilizce öğrenme platformunun Next.js (React + TypeScript)
 arayüzü. Okuma parçaları, bağlaç/modal konu anlatımları, quiz/alıştırma
-oyunları, ilerleme paneli ve yapay zekâ sohbet asistanı.
+oyunları ve ilerleme paneli.
 
 İlgili backend: [vocablearn-backend](https://github.com/palavaryunusemre/vocablearn-backend)
 (Docker Compose ile tüm proje için kurulum talimatları orada.)
@@ -11,7 +11,27 @@ oyunları, ilerleme paneli ve yapay zekâ sohbet asistanı.
 
 - Next.js 14 + React 18 + TypeScript
 - TanStack React Query
-- Tailwind CSS, Radix UI, Chart.js
+- Tailwind CSS, Radix UI
+
+## Klasör Yapısı
+
+```
+src/
+├── app/          # Sadece rotalar (ince sayfa dosyaları)
+├── core/         # Ortak altyapı: api client, auth, layout (Header), ui, modules.ts
+└── features/     # Her özellik kendi api / types / components klasöründe
+    ├── passages/      (Aşama 1) okuma parçaları + kelimeler
+    ├── conjunctions/  (Aşama 1) bağlaçlar
+    ├── modals/        (Aşama 1) modallar
+    ├── quizzes/       (Aşama 1) çıkmış soru setleri
+    ├── topics/        (Aşama 1) konu ağacı ve notlar
+    ├── exercise/      (Aşama 1) ortak oyun/alıştırma motoru
+    ├── analysis/      (Aşama 2) ilerleme ve zayıflık analizi
+    └── adaptive/      (Aşama 3) kişisel soru seçimi (henüz boş)
+```
+
+**Özellik eklemek/çıkarmak:** `features/<ad>/` klasörünü ve `app/<rota>/` sayfalarını ekle/sil,
+sonra `src/core/modules.ts` listesine satır ekle/sil (veya `enabled: false`). Menü bu listeden üretilir.
 
 ## Lokal Çalıştırma
 

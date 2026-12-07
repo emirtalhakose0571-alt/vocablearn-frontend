@@ -2,9 +2,9 @@
 
 import { useQuery } from "@tanstack/react-query";
 import Link from "next/link";
-import PageWrapper from "@/components/shared/wrappers/PageWrapper";
-import { listModalCategories } from "@/lib/api/modals";
-import { useRequireAuth } from "@/hooks/useRequireAuth";
+import PageWrapper from "@/core/layout/PageWrapper";
+import { listModalCategories } from "@/features/modals/api";
+import { useRequireAuth } from "@/core/auth/useRequireAuth";
 
 export default function ModalsPage() {
   const { isReady } = useRequireAuth();

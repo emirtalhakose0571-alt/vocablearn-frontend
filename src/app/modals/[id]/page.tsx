@@ -3,10 +3,10 @@
 import { useQuery } from "@tanstack/react-query";
 import Link from "next/link";
 import { useParams } from "next/navigation";
-import PageWrapper from "@/components/shared/wrappers/PageWrapper";
-import ScrambleTypingActivity from "@/components/conjunctions/ScrambleTypingActivity";
-import { getModalCategory } from "@/lib/api/modals";
-import { useRequireAuth } from "@/hooks/useRequireAuth";
+import PageWrapper from "@/core/layout/PageWrapper";
+import ScrambleTypingActivity from "@/features/exercise/components/ScrambleTypingActivity";
+import { getModalCategory } from "@/features/modals/api";
+import { useRequireAuth } from "@/core/auth/useRequireAuth";
 
 export default function ModalCategoryPage() {
   const params = useParams<{ id: string }>();

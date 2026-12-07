@@ -2,9 +2,9 @@
 
 import { useQuery } from "@tanstack/react-query";
 import Link from "next/link";
-import PageWrapper from "@/components/shared/wrappers/PageWrapper";
-import { listQuizSets } from "@/lib/api/quizzes";
-import { useRequireAuth } from "@/hooks/useRequireAuth";
+import PageWrapper from "@/core/layout/PageWrapper";
+import { listQuizSets } from "@/features/quizzes/api";
+import { useRequireAuth } from "@/core/auth/useRequireAuth";
 
 export default function QuizzesPage() {
   const { isReady } = useRequireAuth();

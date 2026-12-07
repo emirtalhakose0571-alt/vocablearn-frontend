@@ -3,12 +3,12 @@
 import { useQuery } from "@tanstack/react-query";
 import Link from "next/link";
 import { useParams } from "next/navigation";
-import PageWrapper from "@/components/shared/wrappers/PageWrapper";
-import PassageReader from "@/components/vocab/PassageReader";
-import ComprehensionQuiz from "@/components/vocab/ComprehensionQuiz";
-import { getPassage } from "@/lib/api/passages";
-import { GAME_ROUTES } from "@/components/games/gameRegistry";
-import { useRequireAuth } from "@/hooks/useRequireAuth";
+import PageWrapper from "@/core/layout/PageWrapper";
+import PassageReader from "@/features/passages/components/PassageReader";
+import ComprehensionQuiz from "@/features/passages/components/ComprehensionQuiz";
+import { getPassage } from "@/features/passages/api";
+import { GAME_ROUTES } from "@/features/exercise/games/gameRegistry";
+import { useRequireAuth } from "@/core/auth/useRequireAuth";
 
 export default function PassageDetailPage() {
   const params = useParams<{ id: string }>();

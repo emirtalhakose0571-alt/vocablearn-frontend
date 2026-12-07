@@ -3,10 +3,10 @@
 import { useQuery } from "@tanstack/react-query";
 import Link from "next/link";
 import { useParams } from "next/navigation";
-import PageWrapper from "@/components/shared/wrappers/PageWrapper";
-import ScrambleTypingActivity from "@/components/conjunctions/ScrambleTypingActivity";
-import { getConjunctionCategory } from "@/lib/api/conjunctions";
-import { useRequireAuth } from "@/hooks/useRequireAuth";
+import PageWrapper from "@/core/layout/PageWrapper";
+import ScrambleTypingActivity from "@/features/exercise/components/ScrambleTypingActivity";
+import { getConjunctionCategory } from "@/features/conjunctions/api";
+import { useRequireAuth } from "@/core/auth/useRequireAuth";
 
 export default function ConjunctionCategoryPage() {
   const params = useParams<{ id: string }>();

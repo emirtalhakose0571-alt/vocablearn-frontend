@@ -2,10 +2,10 @@
 
 import { useQuery } from "@tanstack/react-query";
 import { useParams } from "next/navigation";
-import PageWrapper from "@/components/shared/wrappers/PageWrapper";
-import { getExercise } from "@/lib/api/exercises";
-import { findGameRoute, GAME_ENGINE_REGISTRY } from "@/components/games/gameRegistry";
-import { useRequireAuth } from "@/hooks/useRequireAuth";
+import PageWrapper from "@/core/layout/PageWrapper";
+import { getExercise } from "@/features/exercise/api";
+import { findGameRoute, GAME_ENGINE_REGISTRY } from "@/features/exercise/games/gameRegistry";
+import { useRequireAuth } from "@/core/auth/useRequireAuth";
 
 export default function ConjunctionGamePage() {
   const params = useParams<{ id: string; type: string }>();

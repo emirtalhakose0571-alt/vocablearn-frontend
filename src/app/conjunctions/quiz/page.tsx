@@ -1,8 +1,8 @@
 "use client";
 
-import PageWrapper from "@/components/shared/wrappers/PageWrapper";
-import CategoryQuizGame from "@/components/conjunctions/CategoryQuizGame";
-import { useRequireAuth } from "@/hooks/useRequireAuth";
+import PageWrapper from "@/core/layout/PageWrapper";
+import CategoryQuizGame from "@/features/conjunctions/components/CategoryQuizGame";
+import { useRequireAuth } from "@/core/auth/useRequireAuth";
 
 export default function ConjunctionQuizPage() {
   const { isReady } = useRequireAuth();

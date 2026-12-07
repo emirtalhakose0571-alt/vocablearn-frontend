@@ -2,10 +2,10 @@
 
 import { useQuery } from "@tanstack/react-query";
 import Link from "next/link";
-import PageWrapper from "@/components/shared/wrappers/PageWrapper";
-import { getMyProgress } from "@/lib/api/progress";
-import { ApiError } from "@/lib/api/client";
-import { useRequireAuth } from "@/hooks/useRequireAuth";
+import PageWrapper from "@/core/layout/PageWrapper";
+import { getMyProgress } from "@/features/analysis/api";
+import { ApiError } from "@/core/api/client";
+import { useRequireAuth } from "@/core/auth/useRequireAuth";
 
 export default function DashboardPage() {
   const { user, isReady } = useRequireAuth();

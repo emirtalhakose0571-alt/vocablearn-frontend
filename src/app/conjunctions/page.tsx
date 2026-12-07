@@ -2,9 +2,9 @@
 
 import { useQuery } from "@tanstack/react-query";
 import Link from "next/link";
-import PageWrapper from "@/components/shared/wrappers/PageWrapper";
-import { listConjunctionCategories } from "@/lib/api/conjunctions";
-import { useRequireAuth } from "@/hooks/useRequireAuth";
+import PageWrapper from "@/core/layout/PageWrapper";
+import { listConjunctionCategories } from "@/features/conjunctions/api";
+import { useRequireAuth } from "@/core/auth/useRequireAuth";
 
 export default function ConjunctionsPage() {
   const { isReady } = useRequireAuth();

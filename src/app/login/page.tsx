@@ -4,10 +4,10 @@ import { useMutation } from "@tanstack/react-query";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import PageWrapper from "@/components/shared/wrappers/PageWrapper";
-import { login } from "@/lib/api/auth";
-import { ApiError } from "@/lib/api/client";
-import { useInvalidateCurrentUser } from "@/hooks/useAuth";
+import PageWrapper from "@/core/layout/PageWrapper";
+import { login } from "@/core/auth/api";
+import { ApiError } from "@/core/api/client";
+import { useInvalidateCurrentUser } from "@/core/auth/useAuth";
 
 export default function LoginPage() {
   const router = useRouter();
