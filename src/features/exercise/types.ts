@@ -43,6 +43,8 @@ export interface ExerciseSubmissionDto {
   answers: ExerciseAnswerDto[];
   matchAnswers: MatchAnswerDto[];
   typingAnswers: TypingAnswerDto[];
+  /** Required by the category quizzes (server-issued sessions). */
+  sessionId?: string;
 }
 
 export interface ExerciseItemResultDto {

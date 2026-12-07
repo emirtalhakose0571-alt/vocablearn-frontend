@@ -9,4 +9,6 @@ export interface CategoryQuizQuestionDto {
 
 export interface CategoryQuizDto {
   items: CategoryQuizQuestionDto[];
+  /** Server-side answer key; send it back with the submission. */
+  sessionId: string;
 }

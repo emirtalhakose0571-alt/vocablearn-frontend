@@ -30,7 +30,7 @@ export const APP_MODULES: AppModule[] = [
   { id: "quizzes", label: "Çıkmış Sorular", path: "/quizzes", stage: 1, enabled: true, requiresAuth: true },
   { id: "topics", label: "Konu Ağacı", path: "/topics", stage: 1, enabled: true, requiresAuth: true },
   { id: "analysis", label: "Panel", path: "/dashboard", stage: 2, enabled: true, requiresAuth: true },
-  // Aşama 3 hazır olduğunda: { id: "adaptive", label: "Kişisel Çalışma", path: "/practice", stage: 3, enabled: true, requiresAuth: true },
+  { id: "adaptive", label: "Kişisel Çalışma", path: "/practice", stage: 3, enabled: true, requiresAuth: true },
 ];
 
 export function enabledModules(isLoggedIn: boolean): AppModule[] {

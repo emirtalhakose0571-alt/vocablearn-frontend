@@ -18,9 +18,13 @@ const QUERY_KEY = ["category-quiz"];
  */
 export default function CategoryQuizGame() {
   const queryClient = useQueryClient();
-  const { data: quiz, isLoading, isError } = useQuery({
+  const { data: quiz, isLoading, isFetching, isError } = useQuery({
     queryKey: QUERY_KEY,
     queryFn: () => generateCategoryQuiz(QUESTION_COUNT),
+    // Each fetch issues a new server-side session: never refetch under the user\'s hands.
+    staleTime: Infinity,
+    gcTime: 0,
+    refetchOnWindowFocus: false,
   });
 
   const [selected, setSelected] = useState<Record<string, string>>({});
@@ -32,6 +36,7 @@ export default function CategoryQuizGame() {
         answers: Object.entries(selected).map(([itemId, selectedOptionId]) => ({ itemId, selectedOptionId })),
         matchAnswers: [],
         typingAnswers: [],
+        sessionId: quiz?.sessionId,
       }),
     onSuccess: setResult,
   });
@@ -39,10 +44,11 @@ export default function CategoryQuizGame() {
   function retry() {
     setResult(null);
     setSelected({});
-    queryClient.invalidateQueries({ queryKey: QUERY_KEY });
+    // Reset (not just invalidate): the old, already submitted session must not stay on screen while the new one loads.
+    queryClient.resetQueries({ queryKey: QUERY_KEY });
   }
 
-  if (isLoading) {
+  if (isLoading || isFetching) {
     return <p className="py-24 text-center text-contentColor">Yükleniyor...</p>;
   }
 

@@ -1,6 +1,8 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
+import Link from "next/link";
+import { APP_MODULES } from "@/core/modules";
 import { getConfusions, getWeakConcepts, getWeakSkills } from "@/features/analysis/api";
 import type { WeaknessStatus } from "@/features/analysis/types";
 
@@ -34,9 +36,22 @@ export default function WeaknessPanel({ enabled }: { enabled: boolean }) {
   const nothingYet =
     skills.data?.length === 0 && concepts.data?.length === 0 && confusions.data?.length === 0;
 
+  // Link only when the Aşama 3 module is switched on in the registry.
+  const practice = APP_MODULES.find((m) => m.id === "adaptive" && m.enabled);
+
   return (
     <section className="mb-12">
-      <h2 className="mb-1 text-xl font-bold text-headingColor">Hata Analizi</h2>
+      <div className="mb-1 flex flex-wrap items-center justify-between gap-2">
+        <h2 className="text-xl font-bold text-headingColor">Hata Analizi</h2>
+        {practice && (
+          <Link
+            href={practice.path}
+            className="rounded-lg bg-primaryColor px-4 py-2 text-sm font-semibold text-white hover:opacity-90"
+          >
+            Zayıf konularını çalış →
+          </Link>
+        )}
+      </div>
       <p className="mb-6 text-sm text-contentColor">
         Puan ne kadar yüksekse o konu o kadar zayıf. Son cevaplar daha ağır basar; uzun süre çalışmadığın konular yavaşça
         nötre döner.
