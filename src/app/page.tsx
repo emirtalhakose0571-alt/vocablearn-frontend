@@ -1,5 +1,5 @@
-import Link from "next/link";
 import PageWrapper from "@/core/layout/PageWrapper";
+import HomeAuthActions from "@/core/auth/HomeAuthActions";
 
 const FEATURES = [
   {
@@ -41,20 +41,7 @@ export default function Home() {
             Orta-zor seviye okuma parçalarıyla kelimeleri bağlam içinde öğren, anında çeviriyle oku, oyunlarla
             pekiştir ve ilerlemeni takip et.
           </p>
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-            <Link
-              href="/register"
-              className="rounded-full bg-primaryColor px-8 py-3 font-semibold text-white transition-colors hover:bg-primaryColor/90"
-            >
-              Ücretsiz Kayıt Ol
-            </Link>
-            <Link
-              href="/login"
-              className="rounded-full border border-primaryColor px-8 py-3 font-semibold text-primaryColor transition-colors hover:bg-primaryColor hover:text-white"
-            >
-              Giriş Yap
-            </Link>
-          </div>
+          <HomeAuthActions />
 
           <div className="mt-16 grid grid-cols-3 gap-6">
             {STATS.map((stat) => (
@@ -87,12 +74,7 @@ export default function Home() {
           <p className="mt-4 text-contentColor">
             Ücretsiz hesap oluştur, ilk parçayı okumaya ve kelimeleri öğrenmeye hemen başla.
           </p>
-          <Link
-            href="/register"
-            className="mt-8 inline-block rounded-full bg-primaryColor px-8 py-3 font-semibold text-white transition-colors hover:bg-primaryColor/90"
-          >
-            Ücretsiz Kayıt Ol
-          </Link>
+          <HomeAuthActions variant="cta" />
         </div>
       </section>
     </PageWrapper>

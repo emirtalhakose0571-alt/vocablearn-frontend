@@ -3,6 +3,7 @@
 import { useMutation } from "@tanstack/react-query";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { useRedirectIfLoggedIn } from "@/core/auth/useRedirectIfLoggedIn";
 import { useState } from "react";
 import PageWrapper from "@/core/layout/PageWrapper";
 import { login } from "@/core/auth/api";
@@ -11,6 +12,7 @@ import { useInvalidateCurrentUser } from "@/core/auth/useAuth";
 
 export default function LoginPage() {
   const router = useRouter();
+  useRedirectIfLoggedIn();
   const invalidateCurrentUser = useInvalidateCurrentUser();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");

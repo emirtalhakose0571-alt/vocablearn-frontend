@@ -52,7 +52,9 @@ export default function Header() {
         <div className="flex items-center gap-2">
           {isLoading ? null : user ? (
             <>
-              <span className="hidden text-sm font-semibold text-headingColor sm:inline">{user.displayName}</span>
+              <Link href="/profile" title="Profilim" className="hidden text-sm font-semibold text-headingColor hover:text-primaryColor sm:inline">
+                {user.displayName}
+              </Link>
               <button
                 type="button"
                 onClick={() => logoutMutation.mutate()}

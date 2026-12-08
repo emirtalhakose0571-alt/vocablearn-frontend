@@ -38,5 +38,7 @@ export const apiClient = {
   post: <T>(path: string, body?: unknown) =>
     request<T>(path, { method: "POST", body: body !== undefined ? JSON.stringify(body) : undefined }),
   upload: <T>(path: string, form: FormData) => request<T>(path, { method: "POST", body: form }),
+  put: <T>(path: string, body: unknown) => request<T>(path, { method: "PUT", body: JSON.stringify(body) }),
   delete: <T>(path: string) => request<T>(path, { method: "DELETE" }),
+  deleteWithBody: <T>(path: string, body: unknown) => request<T>(path, { method: "DELETE", body: JSON.stringify(body) }),
 };
