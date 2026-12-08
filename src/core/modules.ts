@@ -29,6 +29,7 @@ export const APP_MODULES: AppModule[] = [
   { id: "modals", label: "Modals", path: "/modals", stage: 1, enabled: true, requiresAuth: true },
   { id: "quizzes", label: "Çıkmış Sorular", path: "/quizzes", stage: 1, enabled: true, requiresAuth: true },
   { id: "topics", label: "Konu Ağacı", path: "/topics", stage: 1, enabled: true, requiresAuth: true },
+  { id: "resources", label: "Kaynaklar", path: "/resources", stage: 1, enabled: true, requiresAuth: true },
   { id: "analysis", label: "Panel", path: "/dashboard", stage: 2, enabled: true, requiresAuth: true },
   { id: "adaptive", label: "Kişisel Çalışma", path: "/practice", stage: 3, enabled: true, requiresAuth: true },
 ];

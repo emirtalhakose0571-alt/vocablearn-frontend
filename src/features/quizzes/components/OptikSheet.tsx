@@ -4,12 +4,13 @@ import { useEffect, useMemo, useState } from "react";
 import type { QuizQuestionDto } from "@/features/quizzes/types";
 
 const PAGE_SIZE = 20;
-const EXAM_FILTERS = ["TÜMÜ", "YDS", "YÖKDİL", "YDT"] as const;
+const EXAM_FILTERS = ["HEPSİ", "YDS", "YÖKDİL", "YDT", "HARİCİ"] as const;
 type ExamFilter = (typeof EXAM_FILTERS)[number];
 
 function getExamType(label: string | null): ExamFilter | "DİĞER" {
   if (!label) return "DİĞER";
   const upper = label.toUpperCase();
+  if (upper.includes("HARİCİ") || upper.includes("HARICI")) return "HARİCİ";
   if (upper.includes("YÖKDİL")) return "YÖKDİL";
   if (upper.includes("YDT")) return "YDT";
   if (upper.includes("YDS")) return "YDS";
@@ -30,7 +31,7 @@ interface Props {
  * and filterable by exam type since the full list is too long for one view.
  */
 export default function OptikSheet({ questions, currentIndex, selectedByQuestion, onJump }: Props) {
-  const [filter, setFilter] = useState<ExamFilter>("TÜMÜ");
+  const [filter, setFilter] = useState<ExamFilter>("HEPSİ");
   const [page, setPage] = useState(0);
   const [collapsed, setCollapsed] = useState(false);
 
@@ -41,11 +42,11 @@ export default function OptikSheet({ questions, currentIndex, selectedByQuestion
 
   const availableFilters = useMemo(() => {
     const present = new Set(indexed.map((item) => item.examType));
-    return EXAM_FILTERS.filter((f) => f === "TÜMÜ" || present.has(f));
+    return EXAM_FILTERS.filter((f) => f === "HEPSİ" || present.has(f));
   }, [indexed]);
 
   const filtered = useMemo(
-    () => (filter === "TÜMÜ" ? indexed : indexed.filter((item) => item.examType === filter)),
+    () => (filter === "HEPSİ" ? indexed : indexed.filter((item) => item.examType === filter)),
     [indexed, filter],
   );
 

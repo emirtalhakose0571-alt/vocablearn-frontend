@@ -14,10 +14,8 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
   const response = await fetch(`${API_BASE_URL}${path}`, {
     ...init,
     credentials: "include",
-    headers: {
-      "Content-Type": "application/json",
-      ...init?.headers,
-    },
+    // FormData (dosya yükleme) için Content-Type tarayıcıya bırakılır (multipart boundary).
+    headers: init?.body instanceof FormData ? { ...init?.headers } : { "Content-Type": "application/json", ...init?.headers },
   });
 
   if (!response.ok) {
@@ -39,4 +37,6 @@ export const apiClient = {
   get: <T>(path: string) => request<T>(path, { method: "GET" }),
   post: <T>(path: string, body?: unknown) =>
     request<T>(path, { method: "POST", body: body !== undefined ? JSON.stringify(body) : undefined }),
+  upload: <T>(path: string, form: FormData) => request<T>(path, { method: "POST", body: form }),
+  delete: <T>(path: string) => request<T>(path, { method: "DELETE" }),
 };
