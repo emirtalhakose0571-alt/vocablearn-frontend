@@ -4,7 +4,7 @@ YDS/YÖKDİL odaklı İngilizce öğrenme platformunun Next.js (React + TypeScri
 arayüzü. Okuma parçaları, bağlaç/modal konu anlatımları, quiz/alıştırma
 oyunları ve ilerleme paneli.
 
-İlgili backend: [vocablearn-backend](https://github.com/palavaryunusemre/vocablearn-backend)
+İlgili backend: [vocablearn-backend](https://github.com/emirtalhakose0571-alt/vocablearn-backend)
 (Docker Compose ile tüm proje için kurulum talimatları orada.)
 
 ## Teknoloji Yığını
@@ -45,7 +45,7 @@ npm run dev   # http://localhost:3000
 
 ## Docker ile Çalıştırma
 
-Bu repo tek başına değil, [vocablearn-backend](https://github.com/palavaryunusemre/vocablearn-backend)
+Bu repo tek başına değil, [vocablearn-backend](https://github.com/emirtalhakose0571-alt/vocablearn-backend)
 içindeki `docker-compose.yml` üzerinden, ona **yan yana klonlanmış** bir
 klasör olarak çalıştırılır:
 
