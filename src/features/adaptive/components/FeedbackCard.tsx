@@ -3,7 +3,7 @@ import type { AdaptiveItemDto, ItemFeedbackDto } from "@/features/adaptive/types
 /** Right/wrong banner plus the explanation: term = meaning, example, and what it was confused with. */
 export default function FeedbackCard({ item, feedback }: { item: AdaptiveItemDto; feedback: ItemFeedbackDto }) {
   const e = feedback.explanation;
-  const isExam = item.type === "EXAM";
+  const isExam = item.type === "EXAM" || item.type === "READING";
   return (
     <div
       className={`rounded-xl border-2 p-4 ${feedback.correct ? "border-green-500 bg-green-50" : "border-red-500 bg-red-50"}`}

@@ -248,7 +248,7 @@ export default function StudySession() {
 
       <div className="flex flex-wrap items-center gap-2">
         <span className={`rounded-full px-3 py-1 text-xs font-semibold ${REASON_STYLES[item.reason]}`}>
-          {REASON_LABELS[item.reason]}
+          {item.type === "READING" && item.reason === "EXAM" ? "Okuma parçası" : REASON_LABELS[item.reason]}
         </span>
         {item.skillLabel && <span className="text-sm text-contentColor">{item.skillLabel}</span>}
       </div>
@@ -353,7 +353,7 @@ function SessionSummary({
                   ) : (
                     <span>
                       <strong>{e?.term}</strong>
-                      {e?.meaning && i.type !== "EXAM" ? ` = ${e.meaning}` : ""}
+                      {e?.meaning && i.type !== "EXAM" && i.type !== "READING" ? ` = ${e.meaning}` : ""}
                     </span>
                   )}
                 </li>

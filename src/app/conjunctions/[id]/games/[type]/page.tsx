@@ -16,6 +16,10 @@ export default function ConjunctionGamePage() {
   const { data: exercise, isLoading, isError } = useQuery({
     queryKey: ["exercise", "conjunctions", categoryId, route?.exerciseType],
     queryFn: () => getExercise("conjunctions", categoryId, route!.exerciseType),
+    // Each fetch issues a new server-side session: never refetch under the user's hands.
+    staleTime: Infinity,
+    gcTime: 0,
+    refetchOnWindowFocus: false,
     enabled: isReady && Number.isFinite(categoryId) && !!route,
   });
 

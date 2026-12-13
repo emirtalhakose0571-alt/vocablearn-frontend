@@ -10,11 +10,21 @@ interface Props {
   feedback: ItemFeedbackDto | null;
 }
 
-/** MULTIPLE_CHOICE, FILL_BLANK and EXAM items: a prompt and five options. */
+/** MULTIPLE_CHOICE, FILL_BLANK, EXAM and READING items: a prompt (READING: with its passage) and the options. */
 export default function ChoiceItem({ item, selected, onSelect, feedback }: Props) {
-  const isExam = item.type === "EXAM";
+  const isExam = item.type === "EXAM" || item.type === "READING";
   return (
     <div className="space-y-4">
+      {item.type === "READING" && item.context && (
+        <div className="max-h-80 overflow-y-auto rounded-lg border border-gray-200 bg-gray-50 p-4">
+          {item.contextTitle && <p className="mb-2 font-semibold text-headingColor">{item.contextTitle}</p>}
+          {item.context.split("\n\n").map((paragraph, i) => (
+            <p key={i} className="mb-3 text-sm leading-relaxed text-headingColor last:mb-0">
+              {paragraph}
+            </p>
+          ))}
+        </div>
+      )}
       {item.prompt && (isExam || item.type === "FILL_BLANK" ? (
         <Prompt text={item.prompt} />
       ) : (

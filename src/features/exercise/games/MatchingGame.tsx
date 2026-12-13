@@ -4,18 +4,18 @@ import { useMemo, useState } from "react";
 import { useMutation } from "@tanstack/react-query";
 import { submitExercise } from "@/features/exercise/api";
 import type { ExerciseItemResultDto, ExerciseResultDto } from "@/features/exercise/types";
-import type { MatchPairItemDto } from "@/features/exercise/types";
+import { MATCH_ROUND_SIZE, type MatchPairItemDto } from "@/features/exercise/types";
 import GameShell from "@/features/exercise/games/GameShell";
 import type { GameEngineProps } from "@/features/exercise/games/gameRegistry";
 
-const ROUND_SIZE = 6;
-
+/** Left and right ids are opaque; the server keeps each round's pairs inside the same index range on both sides. */
 function chunkIntoRounds(leftItems: MatchPairItemDto[], rightItems: MatchPairItemDto[]) {
   const rounds: { left: MatchPairItemDto[]; right: MatchPairItemDto[] }[] = [];
-  for (let start = 0; start < leftItems.length; start += ROUND_SIZE) {
-    const leftChunk = leftItems.slice(start, start + ROUND_SIZE);
-    const ids = new Set(leftChunk.map((item) => item.id));
-    rounds.push({ left: leftChunk, right: rightItems.filter((item) => ids.has(item.id)) });
+  for (let start = 0; start < leftItems.length; start += MATCH_ROUND_SIZE) {
+    rounds.push({
+      left: leftItems.slice(start, start + MATCH_ROUND_SIZE),
+      right: rightItems.slice(start, start + MATCH_ROUND_SIZE),
+    });
   }
   return rounds;
 }
@@ -45,6 +45,7 @@ export default function MatchingGame({ entityKind, entityId, exercise }: GameEng
         answers: [],
         matchAnswers: Object.entries(pairs).map(([leftId, rightId]) => ({ leftId, rightId })),
         typingAnswers: [],
+        sessionId: exercise.sessionId ?? undefined,
       }),
     onSuccess: (result) => {
       setRoundResult(result);

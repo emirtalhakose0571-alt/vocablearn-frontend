@@ -18,6 +18,7 @@ export default function MultipleChoiceGame({ entityKind, entityId, exercise }: G
         answers: Object.entries(selected).map(([itemId, selectedOptionId]) => ({ itemId, selectedOptionId })),
         matchAnswers: [],
         typingAnswers: [],
+        sessionId: exercise.sessionId ?? undefined,
       }),
     onSuccess: setResult,
   });

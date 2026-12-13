@@ -22,7 +22,12 @@ export interface ExerciseDto {
   items: ExerciseItemDto[] | null;
   matchLeftItems: MatchPairItemDto[] | null;
   matchRightItems: MatchPairItemDto[] | null;
+  /** Server-issued session holding the answer key; send it back with every submit. */
+  sessionId: string | null;
 }
+
+/** Matching pairs per round. The backend orders both lists so that round k is items [k*6, k*6+6) on each side. */
+export const MATCH_ROUND_SIZE = 6;
 
 export interface ExerciseAnswerDto {
   itemId: string;

@@ -18,8 +18,9 @@ type Feedback = { correct: boolean; correctSpelling: string; attemptsExhausted: 
  * English word from memory (active recall) instead of picking it out of a
  * list. After two wrong attempts a scrambled-letters hint appears; after
  * MAX_ATTEMPTS the correct spelling is revealed and play moves on. Each
- * attempt is graded server-side individually (see TypingExerciseGrader),
- * which also means every wrong attempt still counts toward WordMastery.
+ * attempt is graded server-side individually (see TypingExerciseGrader);
+ * only the first attempt (or a hint request) on a word counts toward the
+ * error analysis, retries are feedback only.
  */
 export default function TypingGame({ entityKind, entityId, exercise }: GameEngineProps) {
   const items = exercise.items ?? [];
@@ -41,6 +42,7 @@ export default function TypingGame({ entityKind, entityId, exercise }: GameEngin
         answers: [],
         matchAnswers: [],
         typingAnswers: [{ itemId: current.itemId, typedText: text }],
+        sessionId: exercise.sessionId ?? undefined,
       }),
     onSuccess: (result) => {
       const itemResult = result.itemResults[0];
@@ -67,14 +69,15 @@ export default function TypingGame({ entityKind, entityId, exercise }: GameEngin
   // Reveals the scrambled hint on demand, even with zero wrong attempts yet.
   // The correct spelling isn't known client-side (unlike MC/matching, TYPING
   // has no options to derive it from), so this still has to ask the server
-  // -- which means, like a wrong guess, it counts toward WordMastery and the
-  // attempt cap. hintRevealed just prevents spamming it for the same word.
+  // -- which means, as a first attempt, it counts as a miss in the analysis
+  // and toward the attempt cap. hintRevealed just prevents spamming it for the same word.
   const hintMutation = useMutation({
     mutationFn: () =>
       submitExercise(entityKind, entityId, "TYPING", {
         answers: [],
         matchAnswers: [],
         typingAnswers: [{ itemId: current.itemId, typedText: "" }],
+        sessionId: exercise.sessionId ?? undefined,
       }),
     onSuccess: (result) => {
       const itemResult = result.itemResults[0];

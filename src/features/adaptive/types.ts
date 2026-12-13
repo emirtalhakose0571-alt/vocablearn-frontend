@@ -1,6 +1,6 @@
 /** JSON shapes of /api/adaptive (backend: com.vocablearn.adaptive.dto). */
 
-export type AdaptiveItemType = "MULTIPLE_CHOICE" | "FILL_BLANK" | "MATCHING" | "EXAM";
+export type AdaptiveItemType = "MULTIPLE_CHOICE" | "FILL_BLANK" | "MATCHING" | "EXAM" | "READING";
 export type AdaptiveReason = "DUE" | "WEAK" | "NEW" | "EXAM";
 
 export interface OptionDto {
@@ -48,6 +48,9 @@ export interface AdaptiveItemDto {
   instruction: string;
   prompt: string | null;
   hint: string | null;
+  /** READING items: the passage the question is about. */
+  contextTitle: string | null;
+  context: string | null;
   options: OptionDto[] | null;
   left: PairSideDto[] | null;
   right: PairSideDto[] | null;

@@ -16,6 +16,10 @@ export default function GamePage() {
   const { data: exercise, isLoading, isError } = useQuery({
     queryKey: ["exercise", "passages", passageId, route?.exerciseType],
     queryFn: () => getExercise("passages", passageId, route!.exerciseType),
+    // Each fetch issues a new server-side session: never refetch under the user's hands.
+    staleTime: Infinity,
+    gcTime: 0,
+    refetchOnWindowFocus: false,
     enabled: isReady && Number.isFinite(passageId) && !!route,
   });
 

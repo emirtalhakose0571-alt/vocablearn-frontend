@@ -3,7 +3,7 @@
 import { useMutation } from "@tanstack/react-query";
 import { useState } from "react";
 import { submitExercise } from "@/features/exercise/api";
-import type { ExerciseResultDto } from "@/features/exercise/types";
+import type { ExerciseItemResultDto, ExerciseResultDto } from "@/features/exercise/types";
 import GameShell from "@/features/exercise/games/GameShell";
 import type { GameEngineProps } from "@/features/exercise/games/gameRegistry";
 
@@ -15,48 +15,62 @@ const CARD_GRADIENTS = [
 
 /**
  * One-card-at-a-time flashcard quiz: the prompt is a sentence with the word
- * blanked out, flip to pick the right term from 4 colorful chips. Replaces
- * the plain "fill in the blank" list view with something more game-like.
- * Correctness (selectedOptionId === itemId) is visible locally the same way
- * it is for MULTIPLE_CHOICE -- see ExerciseServiceImpl's id-equality scheme
- * -- so cards can flip and confirm instantly without waiting on the server;
- * the full set is still submitted at the end for grading/mastery tracking.
+ * blanked out, pick the right term from 4 colorful chips. Each pick is sent
+ * to the server right away (the answer key lives in the server-side session,
+ * option ids are opaque), the card then flips to show the right term; the
+ * score is totalled from those per-card results.
  */
 export default function FlashcardGame({ entityKind, entityId, exercise }: GameEngineProps) {
   const items = exercise.items ?? [];
   const [index, setIndex] = useState(0);
   const [answers, setAnswers] = useState<Record<string, string>>({});
+  const [itemResults, setItemResults] = useState<Record<string, ExerciseItemResultDto>>({});
   const [revealed, setRevealed] = useState(false);
   const [result, setResult] = useState<ExerciseResultDto | null>(null);
-
-  const mutation = useMutation({
-    mutationFn: (finalAnswers: Record<string, string>) =>
-      submitExercise(entityKind, entityId, "FILL_BLANK", {
-        answers: Object.entries(finalAnswers).map(([itemId, selectedOptionId]) => ({ itemId, selectedOptionId })),
-        matchAnswers: [],
-        typingAnswers: [],
-      }),
-    onSuccess: setResult,
-  });
 
   const current = items[index];
   const isLastCard = index === items.length - 1;
 
-  function pick(optionId: string) {
-    if (revealed || !current) return;
-    const nextAnswers = { ...answers, [current.itemId]: optionId };
-    setAnswers(nextAnswers);
-    setRevealed(true);
+  const mutation = useMutation({
+    mutationFn: (answer: { itemId: string; selectedOptionId: string }) =>
+      submitExercise(entityKind, entityId, "FILL_BLANK", {
+        answers: [answer],
+        matchAnswers: [],
+        typingAnswers: [],
+        sessionId: exercise.sessionId ?? undefined,
+      }),
+    onSuccess: (response) => {
+      const itemResult = response.itemResults[0];
+      if (!itemResult) return;
+      const nextResults = { ...itemResults, [itemResult.itemId]: itemResult };
+      setItemResults(nextResults);
+      setRevealed(true);
 
-    window.setTimeout(() => {
-      if (isLastCard) {
-        mutation.mutate(nextAnswers);
-      } else {
-        setIndex((i) => i + 1);
-        setRevealed(false);
-      }
-    }, 900);
+      window.setTimeout(() => {
+        if (isLastCard) {
+          const all = Object.values(nextResults);
+          const correctCount = all.filter((r) => r.correct).length;
+          setResult({
+            correctCount,
+            totalCount: items.length,
+            scorePercentage: items.length === 0 ? 0 : Math.round((correctCount / items.length) * 100),
+            itemResults: all,
+          });
+        } else {
+          setIndex((i) => i + 1);
+          setRevealed(false);
+        }
+      }, 900);
+    },
+  });
+
+  function pick(optionId: string) {
+    if (revealed || mutation.isPending || !current) return;
+    setAnswers((prev) => ({ ...prev, [current.itemId]: optionId }));
+    mutation.mutate({ itemId: current.itemId, selectedOptionId: optionId });
   }
+
+  const currentResult = current ? itemResults[current.itemId] : undefined;
 
   return (
     <GameShell
@@ -70,6 +84,7 @@ export default function FlashcardGame({ entityKind, entityId, exercise }: GameEn
       onRetry={() => {
         setResult(null);
         setAnswers({});
+        setItemResults({});
         setIndex(0);
         setRevealed(false);
       }}
@@ -93,13 +108,13 @@ export default function FlashcardGame({ entityKind, entityId, exercise }: GameEn
           <div className="mt-6 grid grid-cols-2 gap-3">
             {current.options.map((option) => {
               const isSelected = answers[current.itemId] === option.optionId;
-              const isCorrectOption = option.optionId === current.itemId;
+              const isCorrectOption = currentResult?.correctOptionId === option.optionId;
               const showState = revealed && (isSelected || isCorrectOption);
               return (
                 <button
                   key={option.optionId}
                   type="button"
-                  disabled={revealed}
+                  disabled={revealed || mutation.isPending}
                   onClick={() => pick(option.optionId)}
                   className={`rounded-2xl border-2 px-4 py-4 text-base font-semibold transition-all ${
                     showState
@@ -119,7 +134,9 @@ export default function FlashcardGame({ entityKind, entityId, exercise }: GameEn
         </div>
       )}
 
-      {mutation.isPending && <p className="text-center text-contentColor">Kontrol ediliyor...</p>}
+      {mutation.isError && (
+        <p className="text-center text-secondaryColor3">Cevap gönderilemedi, tekrar deneyin.</p>
+      )}
     </GameShell>
   );
 }
