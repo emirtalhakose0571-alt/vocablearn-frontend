@@ -90,7 +90,7 @@ export default function FlashcardGame({ entityKind, entityId, exercise }: GameEn
       }}
     >
       {items.length === 0 && (
-        <p className="text-contentColor">Bu bölüm için bu oyuna yetecek içerik bulunamadı.</p>
+        <p className="text-contentColor">Bu bölüm için bu alıştırmaya yetecek içerik bulunamadı.</p>
       )}
 
       {!result && current && (

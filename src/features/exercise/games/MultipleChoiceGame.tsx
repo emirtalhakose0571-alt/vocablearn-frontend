@@ -42,7 +42,7 @@ export default function MultipleChoiceGame({ entityKind, entityId, exercise }: G
       }}
     >
       {items.length === 0 && (
-        <p className="text-contentColor">Bu bölüm için bu oyuna yetecek içerik bulunamadı.</p>
+        <p className="text-contentColor">Bu bölüm için bu alıştırmaya yetecek içerik bulunamadı.</p>
       )}
 
       <div className="grid gap-5 sm:grid-cols-2">

@@ -26,7 +26,7 @@ export default function GamePage() {
   if (!route) {
     return (
       <PageWrapper>
-        <div className="py-24 text-center text-secondaryColor3">Bilinmeyen oyun türü.</div>
+        <div className="py-24 text-center text-secondaryColor3">Bilinmeyen alıştırma türü.</div>
       </PageWrapper>
     );
   }
@@ -42,7 +42,7 @@ export default function GamePage() {
   if (isError || !exercise) {
     return (
       <PageWrapper>
-        <div className="py-24 text-center text-secondaryColor3">Oyun yüklenemedi.</div>
+        <div className="py-24 text-center text-secondaryColor3">Alıştırma yüklenemedi.</div>
       </PageWrapper>
     );
   }

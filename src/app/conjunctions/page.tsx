@@ -30,7 +30,7 @@ export default function ConjunctionsPage() {
           <h1 className="mb-2 text-4xl font-bold text-headingColor">Bağlaçlar (Adverbial Clauses)</h1>
           <p className="mb-6 text-contentColor">
             YÖK DİL / YDS&apos;de sık çıkan bağlaçları konu başlıklarına göre öğren, tablo üzerinden tekrar et ve
-            oyunlarla pekiştir.
+            alıştırmalarla pekiştir.
           </p>
 
           <div className="mb-10 flex flex-wrap gap-3">

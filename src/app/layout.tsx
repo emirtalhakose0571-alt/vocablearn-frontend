@@ -7,7 +7,7 @@ import Providers from "./providers";
 
 export const metadata = {
   title: "VocabLearn | YÖK DİL & YDS Kelime Öğrenme",
-  description: "YÖK DİL ve YDS için bağlam içinde kelime öğrenme, okuma parçaları ve kelime oyunları.",
+  description: "YÖK DİL ve YDS için bağlam içinde kelime öğrenme, okuma parçaları ve kelime alıştırmaları.",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

@@ -1,8 +1,8 @@
 # VocabLearn — Frontend
 
 YDS/YÖKDİL odaklı İngilizce öğrenme platformunun Next.js (React + TypeScript)
-arayüzü. Okuma parçaları, bağlaç/modal konu anlatımları, quiz/alıştırma
-oyunları ve ilerleme paneli.
+arayüzü. Okuma parçaları, bağlaç/modal konu anlatımları, testler,
+alıştırmalar ve ilerleme paneli.
 
 İlgili backend: [vocablearn-backend](https://github.com/emirtalhakose0571-alt/vocablearn-backend)
 (Docker Compose ile tüm proje için kurulum talimatları orada.)
@@ -25,7 +25,7 @@ src/
     ├── modals/        (Aşama 1) modallar
     ├── quizzes/       (Aşama 1) çıkmış soru setleri
     ├── topics/        (Aşama 1) konu ağacı ve notlar
-    ├── exercise/      (Aşama 1) ortak oyun/alıştırma motoru
+    ├── exercise/      (Aşama 1) ortak alıştırma motoru
     ├── analysis/      (Aşama 2) ilerleme ve zayıflık analizi
     └── adaptive/      (Aşama 3) kişisel soru seçimi (henüz boş)
 ```

@@ -7,8 +7,8 @@ const FEATURES = [
     description: "Okurken kelimenin üzerine gel, Türkçe anlamını gör. Cümleye tıkla, tüm cümlenin çevirisini oku.",
   },
   {
-    title: "3 Farklı Oyun",
-    description: "Çoktan seçmeli, boşluk doldurma ve eşleştirme oyunlarıyla her parçanın kelimelerini pekiştir.",
+    title: "4 Farklı Alıştırma",
+    description: "Çoktan seçmeli, boşluk doldurma, eşleştirme ve yazarak öğrenme alıştırmalarıyla her parçanın kelimelerini pekiştir.",
   },
   {
     title: "ÖSYM Tarzı Sorular",
@@ -38,7 +38,7 @@ export default function Home() {
             Kelime Ezberlemenin En Etkili Yolu
           </h1>
           <p className="mt-6 text-lg text-contentColor">
-            Orta-zor seviye okuma parçalarıyla kelimeleri bağlam içinde öğren, anında çeviriyle oku, oyunlarla
+            Orta-zor seviye okuma parçalarıyla kelimeleri bağlam içinde öğren, anında çeviriyle oku, alıştırmalarla
             pekiştir ve ilerlemeni takip et.
           </p>
           <HomeAuthActions />
